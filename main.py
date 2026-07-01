@@ -70,9 +70,7 @@ class VentanaPrincipal(wx.Frame):
     # ==================================================
 
     def abrir_about(self, event):
-        panel = aboutbox.TestPanel(self, None)
-        panel.OnButton(None)
-        panel.Destroy()
+        aboutbox.mostrar_about(self)
 
 
 if __name__ == "__main__":

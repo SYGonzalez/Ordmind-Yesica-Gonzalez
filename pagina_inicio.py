@@ -1,6 +1,30 @@
 import wx
+from wx.lib.checkbox import GenCheckBox
 from fecha import obtener_fecha
 
+
+def _c(hex_color):
+    return wx.Colour(hex_color)
+
+
+def _estilo_boton(boton):
+    boton.SetBackgroundColour(_c("#A66BE1"))
+    if wx.Platform == "__WXMAC__":
+        boton.SetForegroundColour(_c("#222222"))
+    else:
+        boton.SetForegroundColour(_c("#FFFFFF"))
+
+
+def _estilo_tarea(checkbox):
+    checkbox.SetBackgroundColour(_c("#FFFFFF"))
+    checkbox.SetForegroundColour(_c("#222222"))
+    fuente = wx.Font(
+        14,
+        wx.FONTFAMILY_DEFAULT,
+        wx.FONTSTYLE_NORMAL,
+        wx.FONTWEIGHT_NORMAL,
+    )
+    checkbox.SetFont(fuente)
 
 
 class PaginaInicio(wx.Panel):
@@ -8,7 +32,8 @@ class PaginaInicio(wx.Panel):
     def __init__(self, parent):
         super().__init__(parent)
 
-        self.SetBackgroundColour(wx.WHITE)
+        self.SetBackgroundColour(_c("#FFFFFF"))
+        self.SetForegroundColour(_c("#222222"))
 
         self.tareas = []
 
@@ -22,7 +47,7 @@ class PaginaInicio(wx.Panel):
 
         sizer_principal = wx.BoxSizer(wx.VERTICAL)
         font_universal = wx.Font(17, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_ITALIC, wx.FONTWEIGHT_HEAVY)
-        color_general = (wx.Colour("#444444"))
+        color_general = _c("#222222")
         # SUPERIOR
 
         fila_superior = wx.BoxSizer(wx.HORIZONTAL)
@@ -65,10 +90,10 @@ class PaginaInicio(wx.Panel):
         # BOTONES
         fila_botones = wx.BoxSizer(wx.HORIZONTAL)
 
-        btn_agregar = wx.Button(self,label="Agregar tarea")
-        btn_agregar.SetBackgroundColour("#A66BE1")
-        btn_eliminar = wx.Button(self,label="Eliminar tarea")
-        btn_eliminar.SetBackgroundColour("#A66BE1")
+        btn_agregar = wx.Button(self, label="Agregar tarea")
+        btn_eliminar = wx.Button(self, label="Eliminar tarea")
+        _estilo_boton(btn_agregar)
+        _estilo_boton(btn_eliminar)
 
         btn_agregar.Bind(wx.EVT_BUTTON,self.agregar_tarea)
 
@@ -114,49 +139,37 @@ class PaginaInicio(wx.Panel):
 
                 if texto.strip():
 
-                  checkbox = wx.CheckBox(
-                    self,
-                    label=texto
-                    )
-                  checkbox.Bind(
+                    checkbox = GenCheckBox(self, label=texto)
+                    _estilo_tarea(checkbox)
+                    checkbox.Bind(
                         wx.EVT_CHECKBOX,
                         self.cambiar_estado_tarea
                     )
-                  checkbox.SetForegroundColour('#000000')
 
-                self.tareas.append(checkbox)
-
-                self.lista_tareas.Add(
-                checkbox,
-                0,
-                wx.ALL,
-                5
-            )
-                self.Layout()
-                self.actualizar_contador()
+                    self.tareas.append(checkbox)
+                    self.lista_tareas.Add(
+                        checkbox,
+                        0,
+                        wx.ALL,
+                        5
+                    )
+                    self.Layout()
+                    self.actualizar_contador()
 
             dialogo.Destroy()
 
 
 
     def cambiar_estado_tarea(self, event):
+        checkbox = event.GetEventObject()
 
-                checkbox = event.GetEventObject()
+        if checkbox.GetValue():
+            checkbox.SetForegroundColour(_c("#2E7D32"))
+        else:
+            checkbox.SetForegroundColour(_c("#222222"))
 
-                if checkbox.GetValue():
-
-                    checkbox.SetForegroundColour(
-                    wx.Colour("#2E7D32")
-                    )
-
-                else:
-
-                    checkbox.SetForegroundColour(
-                    wx.BLACK
-                    )
-
-                checkbox.Refresh()
-                self.actualizar_contador()
+        checkbox.Refresh()
+        self.actualizar_contador()
 
     def eliminar_tarea(self, event):
 
