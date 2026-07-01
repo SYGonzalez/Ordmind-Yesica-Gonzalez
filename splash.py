@@ -14,7 +14,7 @@ class SplashScreen(wx.Frame):
         panel = wx.Panel(self)
 
         imagen = wx.Image(
-            "/home/babycake/Downloads/poo 2026/estructura de datos/app poo/splash ordmind.png"
+            "splash ordmind.png"
         )
 
         imagen = imagen.Scale(
